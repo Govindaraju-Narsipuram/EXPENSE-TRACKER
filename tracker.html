@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>tracker-page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tracker.css">
+  </head>
+  <body>
+    <div class="header">
+       <p class="m-0">Expense <br>tracker
+          <img src="./spending.png" alt="" width="25px" height="25px">
+        </p>
+    </div>
+    <div class="input-form">
+         <div class="form-floating  inputs">
+         <input type="date" class="form-control dateinput" id="dateInput" placeholder="name@example.com">
+          <label for="dateInput">date</label></div>
+          <div class="form-floating inputs">
+         <input type="email" class="form-control amountinput" id="amountInput" placeholder="name@example.com">
+          <label for="amountInput">Amount</label></div>
+        <div class="form-floating inputs">
+  <select class="form-select transactiontype" 
+          id="transactionType" 
+          name="transactionType" 
+          aria-label="Transaction type">
+    <option selected disabled>Transaction type</option>
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+  <label for="transactionType">Transaction Type</label>
+</div>
+
+          <button class="btn" id="add-btn" onclick="printValues()">+</button>
+    </div>
+    <div class="cards mt-5">
+      <div class="card">
+      <div class="card-body">
+      <h5 class="card-title">Total Income
+        <img src="./money.png" alt="" width="35px"height="35px">
+      </h5>
+       <h1 class="m-0">
+            <img src="./rupee-indian.png" alt="" width="35px" height="35px">
+            <span id="total-income"class="m-0">0</span>
+       </h1>
+      </div>
+      </div>
+      <div class="card">
+      <div class="card-body">
+      <h5 class="card-title">Total Expense
+        <img src="./expenses.png" alt="" width="35px"height="35px">
+      </h5>
+       <h1 class="m-0">
+            <img src="./rupee-indian.png" alt="" width="35px" height="35px">
+            <span id="total-expense"class="m-0">0</span>
+       </h1>
+      </div>
+      </div>
+       <div class="card">
+       <div class="card-body">
+       <h5 class="card-title">Available Balance
+        <img src="./rupee.png" alt="" width="35px"height="35px">
+       </h5>
+        <h1 class="m-0">
+            <img src="./rupee-indian.png" alt="" width="35px" height="35px">
+            <span id="balance"class="m-0">0</span>
+       </h1>
+      </div>
+      </div>
+    </div>
+     <table class="transaction-table mt-3" id="table">
+  <thead>
+    <tr id="header-row">
+      <th>Amount</th>
+      <th>Transaction type</th>
+      <th>Transaction date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody">
+   
+  </tbody>
+</table>
+
+      <script>
+        let table=document.getElementById("table");
+        console.log(table);
+        
+  function printValues() {
+  let date = document.getElementsByClassName("dateinput")[0].value;
+  let amount = document.getElementsByClassName("amountinput")[0].value;
+  let transactiontype = document.getElementsByClassName("transactiontype")[0].value;
+  
+  console.log(date, amount, transactiontype);
+
+  let row = document.createElement("tr");
+
+  let amountdata = document.createElement("td");
+  amountdata.innerText = amount;
+
+  let transactiontypedata = document.createElement("td");
+  transactiontypedata.innerText = transactiontype;
+
+  let transactiondatedata = document.createElement("td");
+  transactiondatedata.innerText = date;
+
+  let actiondata = document.createElement("td");
+  let deletebtn = document.createElement("button");
+  let deleteimage = document.createElement("img");
+  deleteimage.src = "./bin.png";
+  deleteimage.style.width = "35px";
+  deleteimage.style.height = "35px";
+  deletebtn.classList.add("btn", "btn-md", "delete-btn");
+  deletebtn.appendChild(deleteimage);
+
+  deletebtn.onclick = function () {
+    row.remove();
+  };
+
+  actiondata.appendChild(deletebtn);
+
+  row.appendChild(amountdata);
+  row.appendChild(transactiontypedata);
+  row.appendChild(transactiondatedata);
+  row.appendChild(actiondata);
+
+  document.getElementById("tableBody").appendChild(row);
+
+  let totalincome=document.getElementById("total-income").innerText;
+  let totalexpense=document.getElementById("total-expense").innerText;
+  let balance=document.getElementById("balance").innerText;
+    if(transactiontype == "income"){
+  if(totalincome == 0){
+    document.getElementById("total-income").innerText = amount;
+  }
+  else{
+    document.getElementById("total-income").innerText = Number(totalincome) + Number(amount);
+  }
+  if(balance == 0){
+    document.getElementById("balance").innerText = amount;
+  }
+  else{
+    document.getElementById("balance").innerText = Number(balance) + Number(amount);
+  }
+}
+else if(transactiontype == "expense"){
+  if(totalexpense == 0){
+    document.getElementById("total-expense").innerText = amount;
+  }
+  else{
+    document.getElementById("total-expense").innerText = Number(totalexpense) + Number(amount);
+  }
+  if(balance == 0){
+    document.getElementById("balance").innerText = -Number(amount);
+  }
+  else{
+    document.getElementById("balance").innerText = Number(balance) - Number(amount);
+  }
+}
+
+    }
+
+
+      </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+</body>
+</html>
